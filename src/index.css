@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --gold: #C7A977;
+    --gold-light: #E8D5B7;
+    --dark: #0A0D14;
+    --dark-2: #111520;
+    --dark-3: #1a1f2e;
+  }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-[#0A0D14] text-white antialiased; }
+}
