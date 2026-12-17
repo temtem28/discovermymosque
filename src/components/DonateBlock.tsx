@@ -1,5 +1,5 @@
 import { Heart } from 'lucide-react'
-import { DONATE_URL } from '../config'
+import { DONATE_TIERS } from '../config'
 
 export default function DonateBlock() {
   return (
@@ -10,20 +10,21 @@ export default function DonateBlock() {
         This guide is free and ad-free. Optional donations help cover hosting and the travel costs of scanning more
         mosques across Malaysia, so we can publish them for everyone.
       </p>
-      {DONATE_URL ? (
-        <a
-          href={DONATE_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#C7A977] text-[#0A0D14] font-semibold px-6 py-3 rounded-xl hover:bg-[#E8D5B7] transition-colors"
-        >
-          Support the project
-        </a>
-      ) : (
-        <span className="inline-flex items-center gap-2 border border-white/15 text-slate-400 px-6 py-3 rounded-xl">
-          Donations open soon
-        </span>
-      )}
+      <div className="flex flex-col sm:flex-row gap-3 justify-center">
+        {DONATE_TIERS.map(t => (
+          <a
+            key={t.label}
+            href={t.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-[#C7A977]/15 hover:bg-[#C7A977]/25 border border-[#C7A977]/40 rounded-xl px-6 py-3 transition-colors"
+          >
+            <div className="font-semibold text-[#C7A977]">{t.label}</div>
+            <div className="text-sm text-slate-300">{t.amount}</div>
+          </a>
+        ))}
+      </div>
+      <p className="text-xs text-slate-500 mt-4">Secure payment by Stripe.</p>
     </div>
   )
 }

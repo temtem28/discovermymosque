@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { MapPin, Check } from 'lucide-react'
 import { comingSoon } from '../data/comingSoon'
 import DonateBlock from '../components/DonateBlock'
-import { SIGNUP_ENDPOINT } from '../config'
+import { GOOGLE_FORM } from '../config'
 
 const VOTE_KEY = 'dmm_vote_v1'
 
@@ -25,13 +25,11 @@ export default function VotePage() {
     if (email && !consent) return setError('Please tick the box to receive the email.')
     const payload = { mosque: choice, email: email && consent ? email : null, at: new Date().toISOString() }
     try {
-      if (SIGNUP_ENDPOINT) {
-        const r = await fetch(SIGNUP_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(payload),
-        })
-        if (!r.ok) throw new Error('bad status')
+      if (GOOGLE_FORM.action) {
+        const body = new URLSearchParams()
+        body.set(GOOGLE_FORM.mosqueEntry, comingSoon.find(m => m.slug === choice)?.name ?? choice)
+        if (payload.email) body.set(GOOGLE_FORM.emailEntry, payload.email)
+        await fetch(GOOGLE_FORM.action, { method: 'POST', mode: 'no-cors', body })
       }
       localStorage.setItem(VOTE_KEY, choice)
       setDone(true)

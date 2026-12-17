@@ -1,5 +1,13 @@
-// Paste a donation link here (Ko-fi, Stripe Payment Link, PayPal.me...). Empty = button shows "coming soon".
-export const DONATE_URL = ''
+export const DONATE_TIERS = [
+  { label: 'Guardian', amount: '$5 / month', url: 'https://buy.stripe.com/aFaaEXg0Haq33wA8Oh2ZO1k' },
+  { label: 'Seed', amount: '$10', url: 'https://buy.stripe.com/8x200j15NcybaZ23tX2ZO1l' },
+  { label: 'Heritage Builder', amount: '$50', url: 'https://buy.stripe.com/dRmdR96q7bu7gjmfcF2ZO1n' },
+]
 
-// Paste a form endpoint here (e.g. Formspree) to receive votes + emails. Empty = stored in the visitor's browser only.
-export const SIGNUP_ENDPOINT = ''
+// Google Form that receives votes + emails (answers land in a Google Sheet).
+// Fill in after creating the form: action = the form's /formResponse URL, entries = its "entry.NNN" field ids.
+export const GOOGLE_FORM = {
+  action: '',
+  mosqueEntry: '',
+  emailEntry: '',
+}
