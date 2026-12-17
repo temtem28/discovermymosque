@@ -3,6 +3,7 @@ import { MapPin, Stamp, ArrowRight } from 'lucide-react'
 import { mosques } from '../data/mosques'
 import MosqueImg from '../components/MosqueImg'
 import DonateBlock from '../components/DonateBlock'
+import { ENABLE_VOTE, ENABLE_DONATE } from '../config'
 
 const featured = mosques.slice(0, 4)
 
@@ -126,7 +127,7 @@ export default function Home() {
       </section>
 
       {/* Vote teaser */}
-      <section className="max-w-7xl mx-auto px-4 py-10">
+      {ENABLE_VOTE && <section className="max-w-7xl mx-auto px-4 py-10">
         <div className="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
           <div className="text-6xl">🗳️</div>
           <div className="flex-1 text-center md:text-left">
@@ -140,7 +141,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </section>
+      </section>}
 
       {/* Visit tips teaser */}
       <section className="max-w-7xl mx-auto px-4 py-10">
@@ -188,9 +189,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-4 py-10">
-        <DonateBlock />
-      </section>
+      {ENABLE_DONATE && (
+        <section className="max-w-7xl mx-auto px-4 py-10">
+          <DonateBlock />
+        </section>
+      )}
     </main>
   )
 }

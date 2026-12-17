@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Compass } from 'lucide-react'
+import { ENABLE_VOTE } from '../config'
 
 const links = [
   { href: '/map', label: 'Map' },
@@ -9,7 +10,7 @@ const links = [
   { href: '/stories', label: 'Stories' },
   { href: '/visit-tips', label: 'Visit Tips' },
   { href: '/play', label: 'Play' },
-  { href: '/vote', label: 'Vote' },
+  ...(ENABLE_VOTE ? [{ href: '/vote', label: 'Vote' }] : []),
 ]
 
 export default function Nav() {

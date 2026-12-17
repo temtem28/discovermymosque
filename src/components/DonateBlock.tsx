@@ -1,7 +1,8 @@
 import { Heart } from 'lucide-react'
-import { DONATE_TIERS } from '../config'
+import { DONATE_TIERS, ENABLE_DONATE } from '../config'
 
 export default function DonateBlock() {
+  if (!ENABLE_DONATE) return null
   return (
     <div className="bg-gradient-to-r from-[#C7A977]/10 to-[#C7A977]/5 border border-[#C7A977]/20 rounded-3xl p-8 md:p-12 text-center">
       <Heart className="w-8 h-8 text-[#C7A977] mx-auto mb-4" />

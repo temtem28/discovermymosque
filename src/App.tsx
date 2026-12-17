@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { ENABLE_VOTE } from './config'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -25,7 +26,7 @@ export default function App() {
         <Route path="/stories" element={<StoriesPage />} />
         <Route path="/stories/:slug" element={<StoriesPage />} />
         <Route path="/visit-tips" element={<VisitTips />} />
-        <Route path="/vote" element={<VotePage />} />
+        <Route path="/vote" element={ENABLE_VOTE ? <VotePage /> : <Navigate to="/mosques" replace />} />
         <Route path="/play" element={<PassportPage />} />
         {/* Redirect old money pages → home */}
         <Route path="/sponsor" element={<RedirectPage />} />

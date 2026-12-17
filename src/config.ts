@@ -1,3 +1,7 @@
+// Stand-by switches: set to true to re-enable.
+export const ENABLE_VOTE = false
+export const ENABLE_DONATE = false
+
 export const DONATE_TIERS = [
   { label: 'Guardian', amount: '$5 / month', url: 'https://buy.stripe.com/aFaaEXg0Haq33wA8Oh2ZO1k' },
   { label: 'Seed', amount: '$10', url: 'https://buy.stripe.com/8x200j15NcybaZ23tX2ZO1l' },
