@@ -9,6 +9,7 @@ const links = [
   { href: '/stories', label: 'Stories' },
   { href: '/visit-tips', label: 'Visit Tips' },
   { href: '/play', label: 'Play' },
+  { href: '/vote', label: 'Vote' },
 ]
 
 export default function Nav() {

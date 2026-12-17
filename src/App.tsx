@@ -6,6 +6,7 @@ import MosqueList from './pages/MosqueList'
 import MosquePage from './pages/MosquePage'
 import PassportPage from './pages/PassportPage'
 import VisitTips from './pages/VisitTips'
+import VotePage from './pages/VotePage'
 import StoriesPage from './pages/StoriesPage'
 import MapPage from './pages/MapPage'
 import AroundPage from './pages/AroundPage'
@@ -24,6 +25,7 @@ export default function App() {
         <Route path="/stories" element={<StoriesPage />} />
         <Route path="/stories/:slug" element={<StoriesPage />} />
         <Route path="/visit-tips" element={<VisitTips />} />
+        <Route path="/vote" element={<VotePage />} />
         <Route path="/play" element={<PassportPage />} />
         {/* Redirect old money pages → home */}
         <Route path="/sponsor" element={<RedirectPage />} />

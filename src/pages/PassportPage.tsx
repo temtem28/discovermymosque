@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { mosques } from '../data/mosques'
 import { usePassport } from '../hooks/usePassport'
+import MosqueImg from '../components/MosqueImg'
 import { ArrowRight } from 'lucide-react'
 
 export default function PassportPage() {
@@ -56,7 +57,7 @@ export default function PassportPage() {
               }`}
             >
               <div className="aspect-square">
-                <img src={m.heroImage} alt={m.name} className="w-full h-full object-cover" loading="lazy" />
+                <MosqueImg src={m.heroImage} alt={m.name} className="w-full h-full object-cover" />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-3">

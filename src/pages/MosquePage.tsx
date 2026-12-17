@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { MapPin, Clock, Users, Camera, ChevronRight, Play } from 'lucide-react'
 import { getMosque } from '../data/mosques'
 import { usePassport } from '../hooks/usePassport'
+import MosqueImg from '../components/MosqueImg'
 
 export default function MosquePage() {
   const { slug } = useParams<{ slug: string }>()
@@ -21,7 +22,7 @@ export default function MosquePage() {
     <main className="pt-16">
       {/* Hero */}
       <div className="relative h-[50vh] overflow-hidden">
-        <img src={mosque.heroImage} alt={mosque.name} className="w-full h-full object-cover" />
+        <MosqueImg src={mosque.heroImage} alt={mosque.name} className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0A0D14] via-[#0A0D14]/30 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-6 max-w-7xl mx-auto">
           <div className="flex items-center gap-2 text-sm text-[#C7A977] mb-2">
@@ -57,7 +58,7 @@ export default function MosquePage() {
                 onClick={handleOpenTour}
                 className="relative w-full aspect-video rounded-2xl overflow-hidden group"
               >
-                <img src={mosque.heroImage} alt={mosque.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                <MosqueImg src={mosque.heroImage} alt={mosque.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
                 <div className="absolute inset-0 bg-black/40 flex flex-col items-center justify-center gap-3">
                   <div className="w-16 h-16 rounded-full bg-[#C7A977] flex items-center justify-center group-hover:scale-110 transition-transform">
                     <Play className="w-7 h-7 text-[#0A0D14] ml-1" />

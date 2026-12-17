@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Stamp, ArrowRight } from 'lucide-react'
 import { mosques } from '../data/mosques'
+import MosqueImg from '../components/MosqueImg'
+import DonateBlock from '../components/DonateBlock'
 
 const featured = mosques.slice(0, 4)
 
@@ -85,11 +87,10 @@ export default function Home() {
               className="group relative overflow-hidden rounded-2xl bg-white/5 border border-white/10 hover:border-[#C7A977]/40 transition-all"
             >
               <div className="aspect-video overflow-hidden">
-                <img
+                <MosqueImg
                   src={m.heroImage}
                   alt={m.name}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  loading="lazy"
                 />
               </div>
               <div className="p-5">
@@ -119,6 +120,23 @@ export default function Home() {
               className="inline-flex items-center gap-2 bg-[#C7A977]/20 hover:bg-[#C7A977]/30 border border-[#C7A977]/40 text-[#C7A977] font-semibold px-6 py-3 rounded-xl transition-all"
             >
               <Stamp className="w-4 h-4" /> Start your passport
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Vote teaser */}
+      <section className="max-w-7xl mx-auto px-4 py-10">
+        <div className="bg-white/5 border border-white/10 rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+          <div className="text-6xl">🗳️</div>
+          <div className="flex-1 text-center md:text-left">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3">Which mosque should we add next?</h2>
+            <p className="text-slate-400 mb-5">More mosques are on the way. Vote for the one you want to explore, and get an email when it goes live.</p>
+            <Link
+              to="/vote"
+              className="inline-flex items-center gap-2 bg-[#C7A977] text-[#0A0D14] font-semibold px-6 py-3 rounded-xl hover:bg-[#E8D5B7] transition-colors"
+            >
+              Cast your vote <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
@@ -168,6 +186,10 @@ export default function Home() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 py-10">
+        <DonateBlock />
       </section>
     </main>
   )

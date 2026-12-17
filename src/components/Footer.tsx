@@ -16,6 +16,7 @@ export default function Footer() {
           <Link to="/stories" className="hover:text-white">Stories</Link>
           <Link to="/visit-tips" className="hover:text-white">Visit Tips</Link>
           <Link to="/play" className="hover:text-white">Play</Link>
+          <Link to="/vote" className="hover:text-white">Vote</Link>
         </div>
       </div>
     </footer>
